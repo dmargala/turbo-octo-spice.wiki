@@ -16,14 +16,14 @@
 
 ### Density Field Realizations Along Lines Of Sight
 
-User specifies a file containing list of *quasar positions* and optionally a set of *quasar continuum*
-User specifies a *power function*
-Program calculates correlated *density field* along lines of sight to specified *quasar positions*
-Program calculates transmitted flux fraction of the *quasar continuum* through the *density field*
-Program saves a set of *quasar spectrum* with no noise effects added
+ * User specifies a file containing list of *quasar positions* and optionally a set of *quasar continuum*
+ * User specifies a *power function*
+ * Program calculates correlated *density field* along lines of sight to specified *quasar positions*
+ * Program calculates transmitted flux fraction of the *quasar continuum* through the *density field*
+ * Program saves a set of *quasar spectrum* with no noise effects added
 
 ### Survey Effects
-User specifies a set of "clean" *quasar spectrum* (see above use case)
-User specifies set of parameters that specify a *noise model* features (TBD)
-Program applies the *noise model* to the "clean" *quasar spectra*
-Program saves the noisy data as a *quasar survey*
+ * User specifies a set of "clean" *quasar spectrum* (see above use case)
+ * User specifies set of parameters that specify a *noise model* features (TBD)
+ * Program applies the *noise model* to the "clean" *quasar spectra*
+ * Program saves the noisy data as a *quasar survey*
