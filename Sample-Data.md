@@ -1,7 +1,7 @@
 ### Gaussian Random Fields
 
 name | pts per axis | total points | grid spacing (Mpc) | side length (Mpc)
------|--------------|--------------|------------
+-----|--------------|--------------|------------|------
 nanoer|2|8|5|5
 nano|4|64|5|15
 micro|16|4096|5|75
