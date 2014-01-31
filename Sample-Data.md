@@ -1,3 +1,31 @@
+### Gaussian Random Fields
+
+name | pts per axis | total points | grid spacing (Mpc) | side length (Mpc)
+-----|--------------|--------------|------------
+nanoer|2|8|5|5
+nano|4|64|5|15
+micro|16|4096|5|75
+tinier|32|32768|5|155
+tiny|64|262144|5|315
+
+Fields were generated using `cosmogrf`:
+
+```
+cosmogrf --spacing 5 --load-power ../../baofit/models/DR9LyaMocks_matterpower.dat --nx 64 --output sample-data/delta-tinier.dat
+```
+
+
+### Quasar positions from BOSS data
+
+Using bosslya package:
+
+```
+bossfilter --verbose -i /data/boss/spAll-dr10q.root[spAll] --annotate "RA:DEC:Z" --save sample-data/qso-pos.dat
+cut -d" " -f 2,3,4 sample-data/qso-pos.dat > sample-data/qso-pos-trimmed.dat
+mv sample-data/qso-pos-trimmed.dat sample-data/qso-pos.dat
+```
+
+From spAll in python:
 
 ```python
 import pyfits
@@ -10,8 +38,34 @@ z = hdulist[1].data['Z']
 
 radecz = numpy.array([ra,dec,z]).T
 
-with open('qso-pos.dat','w') as fout:
+with open('sample-data/qso-pos.dat','w') as fout:
     for qsopos in radecz:
         fout.write('%f %f %f\n' % (qsopos[0], qsopos[1], qsopos[2]))
 ```
+
+Convert to x,y,z :
+
+```
+$ cosmo3d --verbose -i sample-data/qso-pos.dat -o sample-data/qso-pos-xyz.dat --bounds
+.
+.
+.
+.
+Bounding box [-6070.92,6160.02] x [-5638.7,5059.65] x [-874.743,4997.14]
+Converted 166583 lines.
+```
+
+There were 44 bad redshifts in the list (z<=0) and we can see how many by looking at the number of lines in the input file and comparing that number to the number reported at the end of the output from cosmo3d.
+
+```
+wc -l sample-data/qso-pos-xyz.dat
+  166539 sample-data/qso-pos-xyz.dat
+```
+
+Add dummy field values and weights:
+
+```
+awk '{print $0, 1, 1}' sample-data/qso-pos-xyz.dat > sample-data/qso-pos-xyz-dummy.dat
+```
+
 
