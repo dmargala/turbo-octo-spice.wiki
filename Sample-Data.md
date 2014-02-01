@@ -69,3 +69,25 @@ awk '{print $0, 1, 1}' sample-data/qso-pos-xyz.dat > sample-data/qso-pos-xyz-dum
 ```
 
 
+#### Add quasar sight lines
+
+```
+./addLOS.py -i sample-data/qso-pos.dat -o sample-data/qso-los.dat
+```
+
+Convert to xyz: (`addLOS` removed the badshifts)
+
+```
+time -p cosmo3d --verbose -i sample-data/qso-los.dat -o sample-data/qso-los-xyz.dat --bounds
+Bounding box [-6045.01,6134.45] x [-5614.61,5038.37] x [-870.941,4976.26]
+Converted 19422698 lines.
+real 150.54
+user 116.53
+sys 33.93
+```
+
+And then add the dummy field values and weights:
+
+```
+awk '{print $0, 1, 1}' sample-data/qso-los-xyz.dat > sample-data/qso-los-xyz-dummy.dat
+```
