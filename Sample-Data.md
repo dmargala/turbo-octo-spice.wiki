@@ -91,3 +91,52 @@ And then add the dummy field values and weights:
 ```
 awk '{print $0, 1, 1}' sample-data/qso-los-xyz.dat > sample-data/qso-los-xyz-dummy.dat
 ```
+
+
+### Bucket algorithms
+
+#### Quasar positions on a sphere at z=2.1
+
+```
+$ time -p bin/bucketxi -i sample-data/qso-pos-2.1-xyz-dummy.dat --verbose --axis2 [-1:2]*1 --rmu --buckets [-6200:6200]*62
+Read 166583 rows from sample-data/qso-pos-2.1-xyz-dummy.dat
+We have 1365 buckets
+used 55036139 of 169345563 pairs.
+Number of distinct pairs 13874864653
+real 14.25
+user 14.23
+sys 0.01
+```
+
+```
+$ time bin/healtest -i sample-data/qso-pos-2.1-dummy.dat --order 1 --disk 1
+Transverse comoving scale at z = 2.1: 3820.43
+Approx BAO scale at z = 2.1 in rad: 0.0523502
+Number of pixels: 48
+Max ang dist (in rad) between any pixel center and its corners: 
+	0.48146
+We have 27 buckets w/ data
+used 55036139 of 2817310055 pairs.
+Number of distinct pairs 13874864653
+
+real	0m19.331s
+user	0m19.314s
+sys	0m0.022s
+```
+
+correct number of pairs to use: 55036139
+total number of pairs to use: 13874864653
+
+name | order | bucket size (Mpc/h)| num filled buckets | total buckets | npairs considered | time |
+-----|---------|------|
+bucketxi|n/a|200|1365|238328|169345563|14.25|
+healtest|1|1839.38|27|48|2817310055|19.331|
+healtest|2|971.662|68|192|1246084068|9.359|
+healtest|3|498.281|204|768|537455771|5.158|
+healtest|4|252.205|685|3072|250161397|3.648|
+healtest|5|126.864|2396|12288|138355316|3.413|
+healtest|6|63.6217|8831|49152|92707091|4.132|
+healtest|7|31.8582|33111|196608|72811134|6.974|
+
+
+
