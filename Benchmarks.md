@@ -2,8 +2,8 @@
 
 Categories of sample data (more details [here](Sample-Data)):
  * Gaussian random field data on a grid: (x,y,z,d,w)
- * Quasar positions from BOSS DR10: (ra,dec,redshift,1,1) -> (x,y,z,1,1)
- * "Mock" quasar sight-lines: (ra,dec,redshift_lambda,1,1) -> (x,y,z,1,1)
+ * Quasar positions from BOSS DR10: (ra,dec,z)
+ * "Mock" quasar sight-lines: (ra,dec,z_i=0...z_i=n)
 
 ## Algorithm Feature Summary
 
@@ -94,6 +94,8 @@ sys	0m0.022s
 ```
 
 ## Benchmarks
+
+## Scaling relation
 
 ![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/xiperfplot.png "Xi Performance Comparison")
 
