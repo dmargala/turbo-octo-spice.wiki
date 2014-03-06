@@ -7,13 +7,14 @@ Categories of sample data (more details [here](Sample-Data)):
 
 ## Algorithm Feature Summary
 
-Algorithms|input-format|xi binning|notes|
-----------|------------|----------|-----|
-cosmoxi|delta field (xyzdw)|flexible||
-gpuxi|delta field (xyzdw)|fixed||
-bucketxi|delta field (xyzdw)|flexible||
-healtest|quasar pos. (ra,dec,z)|flexible|creates "mock" sight-lines for each quasar|
-
+Algorithms|input-format|binning|cross|auto|notes|
+----------|------------|-------|-----|----|-----|
+cosmoxi|delta field (xyzdw)|flexible|no|yes|"brute force" method|
+gpuxi|delta field (xyzdw)|fixed|no|yes|"brute force" method adapted to GPU using CUDA|
+bucketxi|delta field (xyzdw)|flexible|no|yes|Sort pixels into cubic "buckets" and search for pairs in neighboring buckets|
+bucketsky|quasar pos. (ra,dec,z)|none|no|yes|Sort quasars into triangular mesh covering sky|
+healtest|quasar pos. (ra,dec,z)|flexible|no|yes|Sort quasars into equal area regions using HEALPIX, compare pixels from quasar sight-lines in neighboring regions, creates "mock" sight-lines for each quasar|
+templatexi|delta field (xyzdw)|flexible|yes|yes|separates pair search and xi binning, supports "brute force" and "bucket" methods so far, can also turn off|
 
 ## Verify correctness
 
@@ -61,6 +62,9 @@ user 104.87
 sys 0.03
 ```
 
+## Benchmarks
+
+![](images/xiperfplot.png "Xi Performance Comparison")
 
 ### Bucket algorithms
 
