@@ -1,16 +1,65 @@
+# Benchmarks
 
-### Verify correctness
+Categories of sample data (more details [here](Sample-Data)):
+ * Gaussian random field data on a grid: (x,y,z,d,w)
+ * Quasar positions from BOSS DR10: (ra,dec,redshift,1,1) -> (x,y,z,1,1)
+ * "Mock" quasar sight-lines: (ra,dec,redshift_lambda,1,1) -> (x,y,z,1,1)
+
+## Algorithm Feature Summary
+
+Algorithms|input-format|xi binning|notes|
+----------|------------|----------|-----|
+cosmoxi|delta field (xyzdw)|flexible||
+gpuxi|delta field (xyzdw)|fixed||
+bucketxi|delta field (xyzdw)|flexible||
+healtest|quasar pos. (ra,dec,z)|flexible|creates "mock" sight-lines for each quasar|
+
+
+## Verify correctness
 
 ```
-$ time -p cosmoxi -i sample-data/delta-micro.dat --verbose --axis2 [-1:2]*1 --rmu
-$ time -p build/gpuxi -i sample-data/delta-micro.dat --verbose
-$ time -p build/bucketxi -i sample-data/delta-micro.dat --verbose --axis2 [-1:2]*1 --rmu --buckets [0:1000]*5
+$ time -p cosmoxi -i sample-data/delta-tinier.dat --verbose --axis2 [-1:2]*1 --rmu
+Read 32768 rows from sample-data/delta-tinier.dat
+used **533426740** of 536854528 pairs.
+real 114.03
+user 114.04
+sys 0.02
 ```
-program|16^3|32^3|64^3
--------|----|----|----
-cosmogrf|1.82|107.13|3359.66|
-gpuxi|0.052|1.46734|447.08|
-bucketxi|1.62|102.48|--|
+```
+$ time -p build/gpuxi -i sample-data/delta-tinier.dat --verbose
+Read 32768 rows from sample-data/delta-tinier.dat
+nchunks: 8
+chunksize: 4096
+sizeof data: 0.625 MB
+warp size: 32
+threadsPerBlock (used/max): 256/1024
+Shared memory per block (used/max): 2048/49152
+Active thread blocks per MP: 8
+Num blocks: 16
+Total shared memory (used/max): 32768/49152
+Time to generate (0):  96.3 ms
+Time to generate (1):  171.9 ms
+Time to generate (2):  138.3 ms
+Time to generate (3):  180.2 ms
+Time to generate (4):  218.0 ms
+Time to generate (5):  270.2 ms
+Time to generate (6):  303.4 ms
+Time to generate (7):  335.7 ms
+Total elapsed time: 1714.05 ms
+used 533426740 of 536854528 pairs.
+real 2.17
+user 2.05
+sys 0.12
+```
+```
+$ time -p build/bucketxi -i sample-data/delta-tinier.dat --verbose --axis2 [-1:2]*1 --rmu --buckets [0:1000]*5
+We have 1 buckets
+used 533426740 of 536854528 pairs.
+Number of distinct pairs 536854528
+real 104.86
+user 104.87
+sys 0.03
+```
 
 
 ### Bucket algorithms
