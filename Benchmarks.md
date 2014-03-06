@@ -1,14 +1,12 @@
-# Benchmarks
-
 Categories of sample data (more details [here](Sample-Data)):
  * Gaussian random field data on a grid: (x,y,z,d,w)
  * Quasar positions from BOSS DR10: (ra,dec,z)
  * "Mock" quasar sight-lines: (ra,dec,z_i=0...z_i=n)
 
-## Algorithm Feature Summary
+## Algorithm Summary
 
-Algorithms|input-format|binning|cross|auto|notes|
-----------|------------|-------|-----|----|-----|
+program name|input-format|binning|cross|auto|description|
+------------|------------|-------|-----|----|-----------|
 cosmoxi|delta field (xyzdw)|flexible|no|yes|"brute force" method|
 gpuxi|delta field (xyzdw)|fixed|no|yes|"brute force" method adapted to GPU using CUDA|
 bucketxi|delta field (xyzdw)|flexible|no|yes|Sort pixels into cubic "buckets" and search for pairs in neighboring buckets|
@@ -16,7 +14,9 @@ bucketsky|quasar pos. (ra,dec,z)|none|no|yes|Sort quasars into triangular mesh c
 healtest|quasar pos. (ra,dec,z)|flexible|no|yes|Sort quasars into equal area regions using HEALPIX, compare pixels from quasar sight-lines in neighboring regions, creates "mock" sight-lines for each quasar|
 templatexi|delta field (xyzdw)|flexible|yes|yes|separates pair search and xi binning, supports "brute force" and "bucket" methods so far, can also turn off binning|
 
-## Verify correctness on XYZ data
+## Verify Correctness
+
+### Using XYZ Data
 
 ```
 $ time -p cosmoxi -i sample-data/delta-tinier.dat --verbose --axis2 [-1:2]*1 --rmu
@@ -62,7 +62,7 @@ user 104.87
 sys 0.03
 ```
 
-### Verify Correctness on Quasar Position data
+### Using Quasar Position Data
 
 For simple test, ignore quasar sight lines and force all quasars to z=2.1
 
@@ -95,7 +95,7 @@ sys	0m0.022s
 
 ## Benchmarks
 
-## Scaling relation
+### Scaling relation
 
 ![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/xiperfplot.png "Xi Performance Comparison")
 
