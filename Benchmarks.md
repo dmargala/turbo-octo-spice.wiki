@@ -14,9 +14,9 @@ gpuxi|delta field (xyzdw)|fixed|no|yes|"brute force" method adapted to GPU using
 bucketxi|delta field (xyzdw)|flexible|no|yes|Sort pixels into cubic "buckets" and search for pairs in neighboring buckets|
 bucketsky|quasar pos. (ra,dec,z)|none|no|yes|Sort quasars into triangular mesh covering sky|
 healtest|quasar pos. (ra,dec,z)|flexible|no|yes|Sort quasars into equal area regions using HEALPIX, compare pixels from quasar sight-lines in neighboring regions, creates "mock" sight-lines for each quasar|
-templatexi|delta field (xyzdw)|flexible|yes|yes|separates pair search and xi binning, supports "brute force" and "bucket" methods so far, can also turn off|
+templatexi|delta field (xyzdw)|flexible|yes|yes|separates pair search and xi binning, supports "brute force" and "bucket" methods so far, can also turn off binning|
 
-## Verify correctness
+## Verify correctness on XYZ data
 
 ```
 $ time -p cosmoxi -i sample-data/delta-tinier.dat --verbose --axis2 [-1:2]*1 --rmu
@@ -66,9 +66,9 @@ sys 0.03
 
 ![](images/xiperfplot.png "Xi Performance Comparison")
 
-### Bucket algorithms
+### Verify Correctness on Quasar Position data
 
-#### Compare using quasar positions on a sphere at z=2.1
+For simple test, ignore quasar sight lines and force all quasars to z=2.1
 
 ```
 $ time -p bin/bucketxi -i sample-data/qso-pos-2.1-xyz-dummy.dat --verbose --axis2 [-1:2]*1 --rmu --buckets [-6200:6200]*62
@@ -101,16 +101,18 @@ correct number of pairs to use: `55036139`
 
 total number of pairs to use: `13874864653`
 
-name | order | bucket size (Mpc/h)| num filled buckets | total buckets | npairs considered | time |
+### Healtest performance scaling
+
+name | order | bucket size (Mpc/h)| num filled buckets | total buckets | considered frac | time |
 -----|-------|--------------------|--------------------|---------------|-------------------|------|
-bucketxi|n/a|200|1365|238328|169345563|14.25|
-healtest|1|1839|27|48|2817310055|19.331|
-healtest|2|972|68|192|1246084068|9.359|
-healtest|3|498|204|768|537455771|5.158|
-healtest|4|252|685|3072|250161397|3.648|
-healtest|5|128|2396|12288|138355316|3.413|
-healtest|6|64|8831|49152|92707091|4.132|
-healtest|7|32|33111|196608|72811134|6.974|
+bucketxi|n/a|200|1365|238328|0.0122|14.25|
+healtest|1|1839|27|48|0.2031|19.331|
+healtest|2|972|68|192|0.0898|9.359|
+healtest|3|498|204|768|0.0387|5.158|
+healtest|4|252|685|3072|0.0180|3.648|
+healtest|5|128|2396|12288|0.0100|3.413|
+healtest|6|64|8831|49152|0.0067|4.132|
+healtest|7|32|33111|196608|0.0052|6.974|
 
 
 #### Compare number of pixels to combine
