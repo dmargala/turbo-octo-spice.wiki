@@ -64,7 +64,7 @@ sys 0.03
 
 ## Benchmarks
 
-![](images/xiperfplot.png "Xi Performance Comparison")
+![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/xiperfplot.png "Xi Performance Comparison")
 
 ### Verify Correctness on Quasar Position data
 
