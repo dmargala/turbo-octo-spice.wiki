@@ -62,10 +62,6 @@ user 104.87
 sys 0.03
 ```
 
-## Benchmarks
-
-![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/xiperfplot.png "Xi Performance Comparison")
-
 ### Verify Correctness on Quasar Position data
 
 For simple test, ignore quasar sight lines and force all quasars to z=2.1
@@ -97,11 +93,15 @@ user	0m19.314s
 sys	0m0.022s
 ```
 
-correct number of pairs to use: `55036139`
+## Benchmarks
 
-total number of pairs to use: `13874864653`
+![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/xiperfplot.png "Xi Performance Comparison")
 
-### Healtest performance scaling
+### Healtest bucketsize performance scaling
+
+For simple test, ignore quasar sight lines and force all quasars to z=2.1
+
+"Good" pair fraction: 55036139/13874864653 (0.0040)
 
 name | order | bucket size (Mpc/h)| num filled buckets | total buckets | considered frac | time |
 -----|-------|--------------------|--------------------|---------------|-------------------|------|
@@ -115,7 +115,7 @@ healtest|6|64|8831|49152|0.0067|4.132|
 healtest|7|32|33111|196608|0.0052|6.974|
 
 
-#### Compare number of pixels to combine
+### Quasar sight-lines performance scaling
 
 ```
 $ time bin/healtest --verbose -i sample-data/qso-pos.dat --order 5 --combine 10
@@ -147,4 +147,4 @@ ncombine | avg. forest size | consider frac | used frac | time |
 10|47.2492|0.00394244|0.27979|150.582|
 4|117.752|0.00394258|0.279092|898.453|
 
-~15 minutes to bin BOSS LyAlpha correlation function!
+~15 minutes to estimate BOSS LyAlpha correlation function!
