@@ -1,3 +1,18 @@
+
+### Verify correctness
+
+```
+$ time -p cosmoxi -i sample-data/delta-micro.dat --verbose --axis2 [-1:2]*1 --rmu
+$ time -p build/gpuxi -i sample-data/delta-micro.dat --verbose
+$ time -p build/bucketxi -i sample-data/delta-micro.dat --verbose --axis2 [-1:2]*1 --rmu --buckets [0:1000]*5
+```
+program|16^3|32^3|64^3
+-------|----|----|----
+cosmogrf|1.82|107.13|3359.66|
+gpuxi|0.052|1.46734|447.08|
+bucketxi|1.62|102.48|--|
+
+
 ### Bucket algorithms
 
 #### Compare using quasar positions on a sphere at z=2.1
