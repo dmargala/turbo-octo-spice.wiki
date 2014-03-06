@@ -2,11 +2,11 @@
 
 name | pts per axis | total points | grid spacing (Mpc) | side length (Mpc)
 -----|--------------|--------------|------------|------
-nanoer|2|8|5|5
-nano|4|64|5|15
-micro|16|4096|5|75
-tinier|32|32768|5|155
-tiny|64|262144|5|315
+delta-nanoer.dat|2|8|5|5
+delta-nano.dat|4|64|5|15
+delta-micro.dat|16|4096|5|75
+delta-tinier.dat|32|32768|5|155
+delta-tiny.dat|64|262144|5|315
 
 Fields were generated using `cosmogrf`:
 
