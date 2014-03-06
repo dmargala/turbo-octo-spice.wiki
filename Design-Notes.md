@@ -10,7 +10,7 @@
 
 ## Domain Model Graph
 
-![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/DomainModelGraph.jpg)
+![](https://raw.github.com/uci-physics-231/turbo-octo-spice/master/images/DomainModelGraph.jpg)
 
 ## Use Cases
 
